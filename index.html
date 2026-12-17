@@ -9,12 +9,6 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 
-:root{
-  --pink:#ff4f91;
-  --deep:#b51f58;
-  --gold:#ffd778;
-}
-
 html,body{
   width:100%;
   min-height:100%;
@@ -24,10 +18,7 @@ html,body{
   color:white;
 }
 
-body{
-  min-height:100vh;
-  min-height:100dvh;
-}
+body{min-height:100vh;min-height:100dvh}
 
 .screen{
   position:fixed;
@@ -38,10 +29,8 @@ body{
   text-align:center;
   padding:20px;
   overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% 35%,#54234b 0%,#28132e 48%,#100918 100%);
+  background:radial-gradient(ellipse at 50% 35%,#54234b,#28132e 48%,#100918);
 }
-
 .screen.active{display:flex}
 
 .content{
@@ -74,9 +63,8 @@ button{
   font-weight:bold;
   cursor:pointer;
   box-shadow:0 5px 25px #ff4f9155;
-  transition:.25s;
+  transition:transform .25s;
 }
-
 button:hover{transform:scale(1.05)}
 
 .heart-icon{
@@ -98,7 +86,6 @@ button:hover{transform:scale(1.05)}
   animation:bounce 1.4s infinite;
   filter:drop-shadow(0 0 25px #ff8ab8);
 }
-
 @keyframes bounce{
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-15px)}
@@ -110,58 +97,23 @@ button:hover{transform:scale(1.05)}
   text-shadow:0 0 35px #ff4f91;
   animation:countPulse .8s infinite alternate;
 }
-
 @keyframes countPulse{
   from{transform:scale(.85);opacity:.7}
   to{transform:scale(1.12);opacity:1}
 }
 
-/* Music player */
-.music-player{
-  position:fixed;
-  z-index:50;
-  top:12px;
-  right:12px;
-  width:min(225px,55vw);
-  padding:11px;
-  border-radius:18px;
-  background:#35182fe8;
-  border:1px solid #ff9dc6;
-  box-shadow:0 0 20px #ff4f9166;
-  text-align:center;
-  backdrop-filter:blur(8px);
-}
-
-.music-player label{
-  display:block;
-  color:#ffd4e7;
-  font-size:13px;
-  margin-bottom:7px;
-}
-
-.music-player input{
-  width:100%;
-  color:white;
-  font-size:11px;
-}
-
-.music-player button{
-  margin:8px 0 0;
-  padding:8px 14px;
-  font-size:13px;
-}
+/* Hidden song: upload song.mp3 beside index.html */
+#birthdaySong{display:none}
 
 /* Birthday screen */
 #birthdayScreen{
-  background:
-    radial-gradient(ellipse at 50% 45%,#512344,#21112e 65%,#100918);
+  background:radial-gradient(ellipse at 50% 45%,#512344,#21112e 65%,#100918);
 }
 
 .birthday-layout{
   position:relative;
   width:100%;
   height:100%;
-  min-height:0;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -172,15 +124,15 @@ button:hover{transform:scale(1.05)}
   inset:0;
   width:100%;
   height:100%;
-  overflow:visible;
+  overflow:hidden;
   pointer-events:none;
 }
 
 #treeSvg{
   position:absolute;
+  inset:0;
   width:100%;
   height:100%;
-  inset:0;
   overflow:visible;
 }
 
@@ -213,7 +165,6 @@ button:hover{transform:scale(1.05)}
   margin-bottom:10px;
 }
 
-/* Poetry */
 .poetry{
   margin:15px auto;
   padding:17px 12px;
@@ -288,13 +239,8 @@ button:hover{transform:scale(1.05)}
   animation:growBranch 3.5s ease forwards;
 }
 
-@keyframes growTree{
-  to{stroke-dashoffset:0}
-}
-
-@keyframes growBranch{
-  to{stroke-dashoffset:0}
-}
+@keyframes growTree{to{stroke-dashoffset:0}}
+@keyframes growBranch{to{stroke-dashoffset:0}}
 
 /* Final screen */
 #finalScreen{
@@ -325,42 +271,26 @@ button:hover{transform:scale(1.05)}
   display:none;
 }
 
-/* Mobile */
 @media(max-width:600px){
   .screen{padding:12px}
-
   .birthday-message{
     width:94%;
     max-height:78%;
     padding:15px 11px;
   }
-
   .birthday-message h1{
     font-size:clamp(25px,7vw,34px);
   }
-
   .poetry{padding:13px 9px}
   .poetry p{line-height:1.65}
-
-  .music-player{
-    top:8px;
-    right:8px;
-    width:min(190px,55vw);
-    padding:8px;
-  }
-
-  .music-player label{font-size:11px}
-
   #replayButton{bottom:7px}
 }
 
-/* Short screens */
 @media(max-height:650px){
   .birthday-message{
     max-height:74%;
     padding:12px;
   }
-
   .poetry{margin:9px auto;padding:11px}
   .birthday-message h1{font-size:2rem}
 }
@@ -369,15 +299,8 @@ button:hover{transform:scale(1.05)}
 
 <body>
 
-<!-- MUSIC PLAYER -->
-<div class="music-player">
-  <label for="songFile">🎵 Choose Your Song</label>
-  <input type="file" id="songFile" accept="audio/*">
-  <audio id="birthdaySong" loop></audio>
-  <button onclick="playBirthdaySong()" id="songBtn">
-    ▶ Play Song
-  </button>
-</div>
+<!-- Song file: song.mp3 -->
+<audio id="birthdaySong" src="song.mp3" loop preload="auto"></audio>
 
 <canvas id="petalCanvas"></canvas>
 
@@ -415,10 +338,9 @@ button:hover{transform:scale(1.05)}
   <div class="birthday-layout">
 
     <div class="tree-area">
-
       <svg id="treeSvg"
            viewBox="0 0 600 850"
-           preserveAspectRatio="xMidYMid meet"
+           preserveAspectRatio="none"
            xmlns="http://www.w3.org/2000/svg">
 
         <defs>
@@ -447,9 +369,7 @@ button:hover{transform:scale(1.05)}
 
         <!-- Main trunk -->
         <path class="tree-trunk"
-          d="M300 710
-             C280 600 320 500 300 390
-             C285 300 310 220 300 120"/>
+          d="M300 710 C280 600 320 500 300 390 C285 300 310 220 300 120"/>
 
         <!-- Left branches -->
         <path class="branch" style="animation-delay:1s"
@@ -494,7 +414,6 @@ button:hover{transform:scale(1.05)}
     </div>
 
     <div class="birthday-message">
-
       <h1>Happy Birthday Lucky! ❤️</h1>
 
       <p>
@@ -502,9 +421,7 @@ button:hover{transform:scale(1.05)}
         happiness and beautiful moments. 🌸
       </p>
 
-      <!-- YOUR SHAYARI -->
       <div class="poetry">
-
         <h2>
           Black Hole Is The 2nd Strongest
           Gravitational Pull In The Universe!
@@ -520,7 +437,6 @@ button:hover{transform:scale(1.05)}
         </p>
 
         <span class="signature">— Just for Lucky ❤️</span>
-
       </div>
 
       <p>
@@ -533,7 +449,6 @@ button:hover{transform:scale(1.05)}
       <button onclick="showScreen('finalScreen')">
         One More Surprise ✨
       </button>
-
     </div>
   </div>
 </section>
@@ -555,66 +470,82 @@ button:hover{transform:scale(1.05)}
   </div>
 </section>
 
-<button id="replayButton" onclick="replay()">
-  ↻ Replay
-</button>
+<button id="replayButton" onclick="replay()">↻ Replay</button>
 
 <script>
-const screens=document.querySelectorAll(".screen");
+const screens = document.querySelectorAll(".screen");
 
-const heartCanvas=document.getElementById("heartCanvas");
-const heartCtx=heartCanvas.getContext("2d");
+const heartCanvas = document.getElementById("heartCanvas");
+const heartCtx = heartCanvas.getContext("2d");
 
-const petalCanvas=document.getElementById("petalCanvas");
-const petalCtx=petalCanvas.getContext("2d");
+const petalCanvas = document.getElementById("petalCanvas");
+const petalCtx = petalCanvas.getContext("2d");
 
-const songInput=document.getElementById("songFile");
-const birthdaySong=document.getElementById("birthdaySong");
-const songBtn=document.getElementById("songBtn");
+const birthdaySong = document.getElementById("birthdaySong");
 
-let countdownTimer;
-let hearts=[];
-let fallingHearts=[];
-let petals=[];
+let countdownTimer = null;
+let hearts = [];
+let fallingHearts = [];
+let petals = [];
 
-let heartFrame;
-let petalFrame;
-let treeStarted=false;
-let songURL=null;
+let heartFrame = null;
+let petalFrame = null;
+let treeStarted = false;
+let musicStarted = false;
+
+/* Start song after the visitor's first tap.
+   Browser autoplay rules may still block playback. */
+function startMusic(){
+  if(musicStarted) return;
+
+  birthdaySong.volume = 0.75;
+
+  birthdaySong.play().then(()=>{
+    musicStarted = true;
+  }).catch(()=>{
+    // Browser may block playback or song.mp3 may not be uploaded yet.
+  });
+}
 
 /* Screen navigation */
 function showScreen(id){
-  screens.forEach(s=>s.classList.remove("active"));
+  startMusic();
 
-  document.getElementById(id).classList.add("active");
+  screens.forEach(screen => screen.classList.remove("active"));
 
-  document.getElementById("replayButton").style.display=
-    id==="birthdayScreen" || id==="finalScreen"
-    ?"block":"none";
+  const target = document.getElementById(id);
+  if(!target) return;
 
-  if(id==="birthdayScreen"){
+  target.classList.add("active");
+
+  document.getElementById("replayButton").style.display =
+    id === "birthdayScreen" || id === "finalScreen" ? "block" : "none";
+
+  if(id === "birthdayScreen"){
     startTree();
   }
 }
 
 /* Countdown */
 function startCountdown(){
+  startMusic();
   showScreen("countScreen");
 
-  let count=3;
-  const number=document.getElementById("countNumber");
+  let count = 3;
+  const number = document.getElementById("countNumber");
 
-  number.textContent=count;
+  number.textContent = count;
   clearInterval(countdownTimer);
 
-  countdownTimer=setInterval(()=>{
+  countdownTimer = setInterval(()=>{
     count--;
 
-    if(count>0){
-      number.textContent=count;
+    if(count > 0){
+      number.textContent = count;
     }else{
       clearInterval(countdownTimer);
-      number.textContent="❤️";
+      countdownTimer = null;
+      number.textContent = "❤️";
 
       setTimeout(()=>{
         showScreen("birthdayScreen");
@@ -623,21 +554,22 @@ function startCountdown(){
   },1000);
 }
 
-/* Resize canvases */
+/* Resize canvas for sharp rendering */
+function resizeCanvas(canvas,ctx){
+  const rect = canvas.getBoundingClientRect();
+  if(!rect.width || !rect.height) return;
+
+  const dpr = Math.min(window.devicePixelRatio || 1,2);
+
+  canvas.width = Math.round(rect.width*dpr);
+  canvas.height = Math.round(rect.height*dpr);
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+
 function resizeCanvases(){
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-
-  [heartCanvas,petalCanvas].forEach(canvas=>{
-    const rect=canvas.getBoundingClientRect();
-
-    if(!rect.width || !rect.height)return;
-
-    canvas.width=Math.round(rect.width*dpr);
-    canvas.height=Math.round(rect.height*dpr);
-
-    const ctx=canvas.getContext("2d");
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-  });
+  resizeCanvas(heartCanvas,heartCtx);
+  resizeCanvas(petalCanvas,petalCtx);
 
   if(document.getElementById("birthdayScreen").classList.contains("active")){
     createHearts();
@@ -648,13 +580,13 @@ function resizeCanvases(){
 
 window.addEventListener("resize",resizeCanvases);
 
-/* Heart shape drawing */
+/* Draw heart */
 function drawHeart(ctx,x,y,size,color,rotation=0,alpha=1){
   ctx.save();
   ctx.translate(x,y);
   ctx.rotate(rotation);
-  ctx.globalAlpha=alpha;
-  ctx.fillStyle=color;
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
 
   ctx.beginPath();
   ctx.moveTo(0,size*.35);
@@ -665,17 +597,17 @@ function drawHeart(ctx,x,y,size,color,rotation=0,alpha=1){
   ctx.restore();
 }
 
-/* EXACTLY 2500 hearts */
+/* Create exactly 2500 tree hearts */
 function createHearts(){
-  const rect=heartCanvas.getBoundingClientRect();
-  const w=rect.width;
-  const h=rect.height;
+  const rect = heartCanvas.getBoundingClientRect();
+  const w = rect.width;
+  const h = rect.height;
 
-  if(!w || !h)return;
+  if(!w || !h) return;
 
-  hearts=[];
+  hearts = [];
 
-  const colors=[
+  const colors = [
     "#ff4f91","#ff75a9","#ffb3cb",
     "#e92f76","#ffd16e","#ff8eaa",
     "#f9d4e5","#c72b67"
@@ -684,19 +616,20 @@ function createHearts(){
   /* 2350 canopy hearts */
   for(let i=0;i<2350;i++){
     let x,y;
-    let accepted=false;
+    let accepted = false;
 
     while(!accepted){
-      const px=Math.random()*2-1;
-      const py=Math.random()*2-1;
+      const px = Math.random()*2-1;
+      const py = Math.random()*2-1;
 
-      const equation=Math.pow(px*px+py*py-1,3)
-        -px*px*py*py*py;
+      const equation =
+        Math.pow(px*px+py*py-1,3) -
+        px*px*py*py*py;
 
-      if(equation<=0 && py<0.95){
-        x=.5+px*.43;
-        y=.43+py*.34;
-        accepted=true;
+      if(equation <= 0 && py < 0.95){
+        x = .5 + px*.43;
+        y = .43 + py*.34;
+        accepted = true;
       }
     }
 
@@ -712,7 +645,7 @@ function createHearts(){
   }
 
   /* 150 hearts around trunk and roots */
-  const rootPoints=[
+  const rootPoints = [
     [.50,.82],[.45,.87],[.40,.91],[.34,.94],
     [.27,.97],[.55,.87],[.60,.91],[.66,.94],
     [.73,.97],[.50,.93],[.48,.96],[.52,.96],
@@ -720,8 +653,8 @@ function createHearts(){
   ];
 
   for(let i=0;i<150;i++){
-    const point=rootPoints[i%rootPoints.length];
-    const spread=(Math.random()-.5)*.035;
+    const point = rootPoints[i%rootPoints.length];
+    const spread = (Math.random()-.5)*.035;
 
     hearts.push({
       x:(point[0]+spread)*w,
@@ -737,7 +670,7 @@ function createHearts(){
 
 /* Falling heart leaves */
 function addFallingHeart(){
-  const rect=heartCanvas.getBoundingClientRect();
+  const rect = heartCanvas.getBoundingClientRect();
 
   fallingHearts.push({
     x:Math.random()*rect.width,
@@ -752,20 +685,20 @@ function addFallingHeart(){
   });
 }
 
-/* Animate hearts */
+/* Animate tree hearts */
 function animateHearts(time=0){
-  heartFrame=requestAnimationFrame(animateHearts);
+  heartFrame = requestAnimationFrame(animateHearts);
 
-  const rect=heartCanvas.getBoundingClientRect();
-  const w=rect.width;
-  const h=rect.height;
+  const rect = heartCanvas.getBoundingClientRect();
+  const w = rect.width;
+  const h = rect.height;
 
-  if(!w || !h)return;
+  if(!w || !h) return;
 
   heartCtx.clearRect(0,0,w,h);
 
   hearts.forEach(heart=>{
-    const pulse=Math.sin(time*.001*heart.speed+heart.phase)*.10;
+    const pulse = Math.sin(time*.001*heart.speed+heart.phase)*.10;
 
     drawHeart(
       heartCtx,
@@ -783,9 +716,9 @@ function animateHearts(time=0){
   }
 
   fallingHearts.forEach((heart,index)=>{
-    heart.y+=heart.speed;
-    heart.x+=heart.drift+Math.sin(time*.001+index)*.4;
-    heart.rotation+=heart.spin;
+    heart.y += heart.speed;
+    heart.x += heart.drift+Math.sin(time*.001+index)*.4;
+    heart.rotation += heart.spin;
 
     drawHeart(
       heartCtx,
@@ -798,41 +731,38 @@ function animateHearts(time=0){
     );
   });
 
-  fallingHearts=fallingHearts.filter(
-    heart=>heart.y<h+30
-  );
+  fallingHearts = fallingHearts.filter(heart=>heart.y<h+30);
 }
 
 /* Start tree animation */
 function startTree(){
-  if(treeStarted)return;
+  if(treeStarted) return;
 
-  treeStarted=true;
-
+  treeStarted = true;
   resizeCanvases();
   createHearts();
 
   cancelAnimationFrame(heartFrame);
+  fallingHearts = [];
   animateHearts();
 
-  // Restart SVG growing animations
-  const svg=document.getElementById("treeSvg");
-  const paths=svg.querySelectorAll("path");
+  const svg = document.getElementById("treeSvg");
+  const paths = svg.querySelectorAll("path");
 
   paths.forEach(path=>{
-    path.style.animation="none";
+    path.style.animation = "none";
     void path.getBoundingClientRect();
-    path.style.animation="";
+    path.style.animation = "";
   });
 }
 
 /* Petals */
 function createPetals(){
-  const rect=petalCanvas.getBoundingClientRect();
+  const rect = petalCanvas.getBoundingClientRect();
 
-  if(!rect.width || !rect.height)return;
+  if(!rect.width || !rect.height) return;
 
-  petals=[];
+  petals = [];
 
   for(let i=0;i<28;i++){
     petals.push({
@@ -847,88 +777,61 @@ function createPetals(){
 }
 
 function animatePetals(){
-  petalFrame=requestAnimationFrame(animatePetals);
+  petalFrame = requestAnimationFrame(animatePetals);
 
-  const rect=petalCanvas.getBoundingClientRect();
-  const w=rect.width;
-  const h=rect.height;
+  const rect = petalCanvas.getBoundingClientRect();
+  const w = rect.width;
+  const h = rect.height;
 
-  if(!w || !h)return;
+  if(!w || !h) return;
 
   petalCtx.clearRect(0,0,w,h);
 
   petals.forEach(p=>{
-    p.y+=p.speed;
-    p.x+=p.drift+Math.sin(p.y*.015)*.4;
-    p.rotation+=.01;
+    p.y += p.speed;
+    p.x += p.drift+Math.sin(p.y*.015)*.4;
+    p.rotation += .01;
 
     if(p.y>h+10){
-      p.y=-10;
-      p.x=Math.random()*w;
+      p.y = -10;
+      p.x = Math.random()*w;
     }
 
     petalCtx.save();
     petalCtx.translate(p.x,p.y);
     petalCtx.rotate(p.rotation);
-    petalCtx.fillStyle="#ff9abb";
-    petalCtx.globalAlpha=.65;
+    petalCtx.fillStyle = "#ff9abb";
+    petalCtx.globalAlpha = .65;
 
     petalCtx.beginPath();
     petalCtx.ellipse(0,0,p.size,p.size*.55,0,0,Math.PI*2);
     petalCtx.fill();
-
     petalCtx.restore();
   });
 }
 
-/* Real MP3 player */
-songInput.addEventListener("change",function(){
-  const file=this.files[0];
-
-  if(!file)return;
-
-  if(songURL){
-    URL.revokeObjectURL(songURL);
-  }
-
-  songURL=URL.createObjectURL(file);
-  birthdaySong.src=songURL;
-  birthdaySong.load();
-
-  songBtn.textContent="▶ Play Song";
-});
-
-async function playBirthdaySong(){
-  if(!birthdaySong.src){
-    songInput.click();
-    return;
-  }
-
-  if(birthdaySong.paused){
-    try{
-      await birthdaySong.play();
-      songBtn.textContent="⏸ Pause Song";
-    }catch(error){
-      songBtn.textContent="▶ Tap to Play";
-    }
-  }else{
-    birthdaySong.pause();
-    songBtn.textContent="▶ Play Song";
-  }
-}
-
-birthdaySong.addEventListener("ended",()=>{
-  songBtn.textContent="▶ Play Song";
-});
-
-/* Replay */
+/* Replay everything */
 function replay(){
   clearInterval(countdownTimer);
-
-  fallingHearts=[];
-  treeStarted=false;
+  countdownTimer = null;
 
   cancelAnimationFrame(heartFrame);
+  heartFrame = null;
 
-  heartCtx.clearRect(
-    0,0,heartCanvas.width,heartCanvas.heigh
+  fallingHearts = [];
+  hearts = [];
+  treeStarted = false;
+
+  heartCtx.clearRect(0,0,heartCanvas.width,heartCanvas.height);
+
+  showScreen("introScreen");
+}
+
+/* Start background petals once */
+resizeCanvases();
+animatePetals();
+</script>
+
+</body>
+  </html>
+  
